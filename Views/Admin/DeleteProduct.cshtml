@@ -1,0 +1,29 @@
+﻿@model E_Commerce_Website.Models.Product
+
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4>Confirm Delete</h4>
+                </div>
+                <div class="card-body">
+                    <h5>Are you sure you want to delete this product?</h5>
+                    <p class="text-danger"><strong>@Model.Name</strong></p>
+
+                    <form asp-action="DeleteParProduct" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="FetchProduct" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

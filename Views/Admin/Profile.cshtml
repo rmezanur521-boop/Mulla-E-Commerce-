@@ -1,0 +1,97 @@
+﻿@model E_Commerce_Website.Models.Admin
+
+@{
+    ViewData["Title"] = "Admin Profile";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4><i class="fa fa-user" aria-hidden="true"></i> Admin Profile</h4>
+                </div>
+                <div class="card-body">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["Success"]</div>
+                    }
+
+                    <form asp-action="Profile" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Id" />
+
+                        <!-- Current Image -->
+                        <div class="text-center mb-4">
+                            @if (!string.IsNullOrEmpty(Model.Image))
+                            {
+                                <img src="@Model.Image"
+                                     class="rounded-circle border"
+                                     style="width: 150px; height: 150px; object-fit: cover;"
+                                     alt="Current Profile Image" />
+                            }
+                            else
+                            {
+                                <div class="rounded-circle border d-flex align-items-center justify-content-center mx-auto bg-light"
+                                     style="width: 150px; height: 150px;">
+                                    <span class="text-muted">No Image</span>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- New Image Upload -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Change Profile Image</label>
+                            <input type="file" id="ImageFile" name="ImageFile"
+                                   class="form-control" accept="image/*" />
+                            <small class="text-muted">JPG, PNG, GIF only. Image will be saved in wwwroot/admin_image folder.</small>
+                        </div>
+
+                        <!-- Live Preview -->
+                        <div class="mb-4 text-center">
+                            <img id="imagePreview" src="#"
+                                 class="rounded-circle border"
+                                 style="width: 120px; height: 120px; object-fit: cover; display: none;"
+                                 alt="New Image Preview" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Update Profile
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Live image preview when user selects file
+        document.getElementById('ImageFile').addEventListener('change', function (e) {
+            const preview = document.getElementById('imagePreview');
+            const file = e.target.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    preview.src = event.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+}

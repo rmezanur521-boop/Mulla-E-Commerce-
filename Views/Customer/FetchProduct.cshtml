@@ -1,0 +1,78 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "FetchProduct";
+    Layout = "~/Views/Shared/_CustomerDashboard.cshtml";
+}
+
+<div class="tab-content tab-content-carousel just-action-icons-sm">
+    <div class="tab-pane p-0 fade show active" id="top-all-tab" role="tabpanel">
+
+        <div class="owl-carousel owl-full carousel-equal-height carousel-with-shadow"
+             data-toggle="owl"
+             data-owl-options='{
+                 "nav": true,
+                 "dots": false,
+                 "margin": 20,
+                 "loop": false,
+                 "responsive": {
+                     "0": {"items": 2},
+                     "480": {"items": 2},
+                     "768": {"items": 3},
+                     "992": {"items": 4},
+                     "1200": {"items": 5}
+                 }
+             }'>
+
+            @foreach (var pro in Model ?? new List<Product>())
+            {
+                <div class="product product-2">
+                    <figure class="product-media">
+                        <span class="product-label label-circle label-top">Top</span>
+
+                        <a asp-action="ProductDetails" asp-controller="Customer" asp-route-id="@pro.Id">
+                            <img src="~/product_image/@pro.Image" alt="Product image" class="product-image"
+                                 asp-append-version="true">
+                        </a>
+                        <div class="product-action-vertical">
+                            <a href="#" class="btn-product-icon btn-wishlist btn-expandable">
+                                <span>add to wishlist</span>
+                            </a>
+                        </div>
+
+                        <div class="product-action product-action-dark">
+                            <a asp-action="AddToCart" asp-controller="Customer" class="btn-product btn-cart" title="Add to cart">
+                                <span>add to cart</span>
+                            </a>
+                            
+                        </div>
+                    </figure>
+
+                    <div class="product-body">
+                        <div class="product-cat">
+                            <a href="#">Laptops</a>   <!-- পরে ডায়নামিক করবেন -->
+                        </div>
+
+                        <h3 class="product-title">
+                            <a href="#">@pro.Name</a>
+                        </h3>
+
+                        <div class="product-price">
+                            @pro.Price
+                        </div>
+
+                        <div class="ratings-container">
+                            <div class="ratings">
+                                <div class="ratings-val" style="width: 80%;"></div>
+                            </div>
+                            <span class="ratings-text">( 4 Reviews )</span>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div> <!-- End owl-carousel -->
+    </div>
+</div>
+
+
+
