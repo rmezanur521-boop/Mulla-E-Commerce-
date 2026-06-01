@@ -128,6 +128,7 @@
             const file = e.target.files[0];
 
             if (file) {
+                // চেক করা যে ফাইলটি ইমেজ কি না
                 if (!file.type.startsWith('image/')) {
                     alert('Please select a valid image file.');
                     return;
