@@ -1,0 +1,15 @@
+﻿@{
+    Layout = "/Views/Shared/_CustomerDashboard.cshtml";
+}
+@{
+    var controller = ViewContext.RouteData.Values["Controller"]?.ToString();
+
+    if (controller == "Admin")
+    {
+        Layout = "/Views/Shared/_Dashboard.cshtml"; 
+    }
+    else
+    {
+        Layout = "/Views/Shared/_CustomerDashboard.cshtml";
+    }
+}

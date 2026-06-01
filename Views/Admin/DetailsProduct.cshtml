@@ -1,0 +1,37 @@
+﻿@model E_Commerce_Website.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h4><i class="fas fa-info-circle me-2"></i>Product Details</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    @if (!string.IsNullOrEmpty(Model.Image))
+                    {
+                        <img src="~/product_image/@Model.Image" class="img-fluid rounded" style="max-height:300px; object-fit:cover" />
+                    }
+                    else
+                    {
+                        <h4>No image</h4>
+                    }
+                </div>
+                <div class="col-md-8">
+                    <h3>@Model.Name</h3>
+                    <h4 class="text-success">@Model.Price.ToString("0.00") ৳</h4>
+                    <p><strong>Description:</strong> @Model.Description</p>
+                    <p><strong>Category Name:</strong> @Model.Category.CategoryName</p>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a asp-action="FetchProduct" class="btn btn-secondary">Back to List</a>
+            <a asp-action="UpdateProduct" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+        </div>
+    </div>
+</div>

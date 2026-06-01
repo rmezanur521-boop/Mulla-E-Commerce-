@@ -1,0 +1,61 @@
+﻿@model IEnumerable<E_Commerce_Website.Models.Product>
+
+
+@{
+    ViewData["Title"] = "All Products";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white d-flex justify-content-between">
+            <h4>Product List</h4>
+            <a asp-action="AddProduct" class="btn btn-light">+ Add New Product</a>
+        </div>
+        <div class="card-body">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Category Name</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.Image))
+                                {
+                                    <img src="~/product_image/@item.Image" width="60" height="60" class="rounded"
+                                         style="object-fit:cover" asp-append-version="true" />
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No Image</span>
+                                }
+                            </td>
+                            <td>@item.Name</td>
+                            <td>@item.Price.ToString("0.00") ৳</td>
+                            <td> @item.Category.CategoryName</td>
+                            <td>@(item.Description?.Length > 20 ? item.Description.Substring(0, 20) + "..." : item.Description)</td>
+                            <td>
+                                <a asp-action="DetailsProduct" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
+                                <a asp-action="UpdateProduct" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                                <a asp-action="DeleteProduct" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

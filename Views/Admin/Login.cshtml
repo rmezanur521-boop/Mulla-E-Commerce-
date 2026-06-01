@@ -1,0 +1,53 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Login Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div>
+    <div class="account-container">
+        <div class="account-box">
+            <h2 class="text-center mb-4">Login</h2>
+            <form asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label for="inputEmail">Email address</label>
+                    <input class="form-control" id="inputEmail" type="email" name="adminEmail" />
+                </div>
+                <div class="mb-3">
+                    <label for="inputPassword">Password</label>
+                    <input class="form-control" id="inputPassword" name="adminPassword" type="password" placeholder="Password" />
+                </div>
+                <div class="float-end">
+                    <a href="#">Forgot password?</a>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" id="inputRememberPassword" type="checkbox" value="" />
+                    <label class="form-check-label" for="inputRememberPassword">Remember Password</label>
+                </div>
+                <input type="submit" value="Login" class="btn btn-success w-100 p-2" />
+                <p class="text-center mt-2">
+                    Don't have an account? <a href="#" class="text-decoration-none">Register</a>
+                </p>
+              
+            </form>
+        </div>
+
+    </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

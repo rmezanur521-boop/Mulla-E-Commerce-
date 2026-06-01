@@ -1,0 +1,38 @@
+﻿@model E_Commerce_Website.Models.Feedback
+
+@{
+    ViewData["Title"] = "Feedback Details";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4><i class="fas fa-info-circle me-2"></i>Feedback Details</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Id</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Id)</dd>
+
+                <dt class="col-sm-3">Username</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Username)</dd>
+
+                <dt class="col-sm-3">Message</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Message)</dd>
+
+                @* Add other properties if your Feedback model has more fields *@
+                @* Example:
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+
+                <dt class="col-sm-3">Created Date</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedDate)</dd>
+                *@
+            </dl>
+        </div>
+        <div class="card-footer">
+            <a asp-action="FetchFeedback" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
